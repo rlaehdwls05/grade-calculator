@@ -1,0 +1,193 @@
+body {
+    background-color: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+.calculator {
+    background-color: #2a2a2a;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 400px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #9e9e9e;
+    font-size: 14px;
+}
+
+.brand {
+    font-weight: bold;
+    color: #00cba9;
+}
+
+.model {
+    margin-right: auto;
+    margin-left: 10px;
+}
+
+.display-screen {
+    background-color: #cddccec9;
+    /* CASIO 스타일 배경색 */
+    padding: 20px;
+    border-radius: 15px;
+    text-align: right;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-family: 'Orbitron', monospace;
+    /* 디지털 폰트 */
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.weight-info {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.result-line {
+    font-size: 24px;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.result-value {
+    font-size: 28px;
+}
+
+/* 경고 메시지 스타일 */
+.error-container {
+    background-color: #ff333320;
+    border: 1px solid #ff333380;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.input-area {
+    margin-bottom: 25px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    background-color: #363636;
+    padding: 5px 15px;
+    border-radius: 12px;
+}
+
+.subject-label {
+    color: #00cba9;
+    width: 50px;
+    font-weight: bold;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin: 0 5px;
+}
+
+.input-group input {
+    width: 50px;
+    background: none;
+    border: none;
+    color: #00cba9;
+    font-size: 16px;
+    text-align: right;
+    outline: none;
+}
+
+.weight-group input {
+    color: #e0aaff;
+}
+
+/* 가중치는 다른 색상 */
+
+.unit {
+    color: #777;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.close-btn {
+    color: #777;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.button-area {
+    margin-top: 20px;
+}
+
+.top-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 0;
+    background-color: #4a4a4a;
+    border: none;
+    border-radius: 10px;
+    color: #e0e0e0;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #333;
+    transition: all 0.1s;
+}
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.btn-ac {
+    background-color: #a34343;
+    /* AC 버튼 붉은색 */
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 3px 0 #7a3333;
+}
+
+.bottom-bars {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.bar {
+    width: 20%;
+    height: 4px;
+    background-color: #333;
+    border-radius: 2px;
+}
+
+.footer-info {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 20px;
+}

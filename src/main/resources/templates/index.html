@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CASIO 성적 계산기</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="calculator">
+        <div class="header">
+            <span class="brand">CASIO</span>
+            <span class="model">fx-991KR</span>
+            <span class="type">SCIENTIFIC</span>
+        </div>
+
+        <div class="display-screen">
+            <div class="weight-info">
+                가중치 합: <span id="disp-weight">0.00</span> / 5.0
+            </div>
+            <div class="result-line">
+                T = <span id="disp-total" class="result-value">0.00</span>
+            </div>
+            <div class="result-line">
+                AVG = <span id="disp-avg" class="result-value">0.00</span>
+            </div>
+        </div>
+
+        <div id="error-box" class="error-container" style="display:none;">
+        </div>
+
+        <form th:action="@{/calculate}" method="post">
+            <div class="input-area">
+                <div class="input-row" th:each="subject, i : ${subjects}">
+                    <label class="subject-label" th:text="${subject}">과목</label>
+                    <div class="input-group score-group">
+                        <input type="number" step="0.01" name="scores" class="score-input" th:value="${scores[i.index]}"
+                            placeholder="0" oninput="calculateRealTime()">
+                        <span class="unit">점</span>
+                    </div>
+                    <div class="input-group weight-group">
+                        <input type="number" step="0.01" name="weights" class="weight-input"
+                            th:value="${weights[i.index]}" placeholder="1" oninput="calculateRealTime()">
+                    </div>
+                    <span class="close-btn">×</span>
+                </div>
+            </div>
+
+            <div class="button-area">
+                <div class="top-buttons">
+                    <button type="button" class="btn">MODE</button>
+                    <button type="button" class="btn">ON</button>
+                    <button type="button" class="btn btn-ac" onclick="resetAll()">AC</button>
+                    <button type="button" class="btn">DEL</button>
+                </div>
+                <div class="bottom-bars">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </form>
+
+        <div class="footer-info">
+            점수: 0-100 | 가중치: 합계 ≤ 5.0
+        </div>
+    </div>
+
+    <script>
+        // 페이지 열리자마자 한 번 계산
+        document.addEventListener("DOMContentLoaded", calculateRealTime);
+
+        function calculateRealTime() {
+            // 1. 입력값들 다 가져오기
+            const scoreInputs = document.querySelectorAll('.score-input');
+            const weightInputs = document.querySelectorAll('.weight-input');
+
+            let totalScore = 0;
+            let weightedSum = 0;
+            let totalWeight = 0;
+            let errorMessages = [];
+
+            // 2. 반복문 돌면서 계산
+            for (let i = 0; i < 5; i++) {
+                let s = parseFloat(scoreInputs[i].value);
+                let w = parseFloat(weightInputs[i].value);
+
+                // 값이 비어있거나 숫자가 아니면 0으로 취급
+                if (isNaN(s)) s = 0;
+                if (isNaN(w)) w = 0;
+
+                // 점수 100점 초과 체크
+                if (s > 100) {
+                    // 과목명 가져오기 (라벨에서)
+                    let subjectName = scoreInputs[i].closest('.input-row').querySelector('.subject-label').innerText;
+                    errorMessages.push("⚠️ " + subjectName + " 점수가 100점을 넘었습니다.");
+                }
+
+                totalScore += s;
+                weightedSum += (s * w);
+                totalWeight += w;
+            }
+
+            // 3. 가중치 5점 초과 체크
+            if (totalWeight > 5.00001) { // 소수점 오차 감안
+                errorMessages.push("⚠️ 가중치 합이 5.0을 넘었습니다.");
+            }
+
+            // 4. 평균 계산 (0으로 나누기 방지)
+            let average = (totalWeight === 0) ? 0 : (weightedSum / totalWeight);
+
+            // 5. 화면에 결과 뿌리기 (.toFixed(2)는 소수점 2자리 자르기)
+            document.getElementById('disp-weight').innerText = totalWeight.toFixed(2);
+            document.getElementById('disp-total').innerText = totalScore.toFixed(2);
+            document.getElementById('disp-avg').innerText = average.toFixed(2);
+
+            // 6. 에러 메시지 처리
+            const errorBox = document.getElementById('error-box');
+            if (errorMessages.length > 0) {
+                errorBox.style.display = 'block'; // 박스 보이기
+                errorBox.innerHTML = errorMessages.map(msg => `<div class="error-message">${msg}</div>`).join('');
+            } else {
+                errorBox.style.display = 'none'; // 에러 없으면 숨기기
+            }
+        }
+
+        // AC 버튼 누르면 싹 지우는 기능
+        function resetAll() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => input.value = ''); // 빈칸으로 만듦
+            calculateRealTime(); // 0으로 다시 계산
+        }
+    </script>
+
+</body>
+
+</html>
